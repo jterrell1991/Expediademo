@@ -12,16 +12,16 @@ export class ProfileFavoritesComponent implements OnInit {
     private route: ActivatedRoute,
   ) {}
 
-  profile: Profile;
+  profile!: Profile;
   favoritesConfig: ArticleListConfig = {
     type: 'all',
     filters: {}
   };
 
   ngOnInit() {
-    this.route.parent.data.subscribe(
-      (data: {profile: Profile}) => {
-        this.profile = data.profile;
+    this.route.parent!.data.subscribe(
+      (data) => {
+        this.profile = data['profile'];
         this.favoritesConfig.filters.favorited = this.profile.username;
       }
     );

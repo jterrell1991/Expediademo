@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { Article, ArticlesService } from '../core';
+import { Article, ArticlesService, Errors } from '../core';
 
 @Component({
   selector: 'app-editor-page',
@@ -12,7 +12,7 @@ export class EditorComponent implements OnInit {
   article: Article = {} as Article;
   articleForm: UntypedFormGroup;
   tagField = new UntypedFormControl();
-  errors: Object = {};
+  errors: Errors = {errors: {}};
   isSubmitting = false;
 
   constructor(
@@ -37,10 +37,10 @@ export class EditorComponent implements OnInit {
 
   ngOnInit() {
     // If there's an article prefetched, load it
-    this.route.data.subscribe((data: { article: Article }) => {
-      if (data.article) {
-        this.article = data.article;
-        this.articleForm.patchValue(data.article);
+    this.route.data.subscribe((data) => {
+      if (data['article']) {
+        this.article = data['article'];
+        this.articleForm.patchValue(data['article']);
       }
     });
   }
@@ -79,7 +79,7 @@ export class EditorComponent implements OnInit {
     );
   }
 
-  updateArticle(values: Object) {
+  updateArticle(values: Record<string, any>) {
     Object.assign(this.article, values);
   }
 }

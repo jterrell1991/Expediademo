@@ -7,7 +7,7 @@ import { Article } from '../../core';
   templateUrl: './article-preview.component.html'
 })
 export class ArticlePreviewComponent {
-  @Input() article: Article;
+  @Input() article!: Article;
 
   onToggleFavorite(favorited: boolean) {
     this.article['favorited'] = favorited;

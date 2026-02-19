@@ -12,12 +12,12 @@ export class ArticleCommentComponent implements OnInit, OnDestroy {
     private userService: UserService
   ) {}
 
-  private subscription: Subscription;
+  private subscription!: Subscription;
 
-  @Input() comment: Comment;
+  @Input() comment!: Comment;
   @Output() deleteComment = new EventEmitter<boolean>();
 
-  canModify: boolean;
+  canModify = false;
 
   ngOnInit() {
     // Load the current user's data

@@ -7,6 +7,7 @@ import {
   ArticlesService,
   Comment,
   CommentsService,
+  Errors,
   User,
   UserService
 } from '../core';
@@ -16,12 +17,12 @@ import {
   templateUrl: './article.component.html'
 })
 export class ArticleComponent implements OnInit {
-  article: Article;
-  currentUser: User;
-  canModify: boolean;
-  comments: Comment[];
+  article!: Article;
+  currentUser!: User;
+  canModify = false;
+  comments: Comment[] = [];
   commentControl = new UntypedFormControl();
-  commentFormErrors = {};
+  commentFormErrors: Errors = {errors: {}};
   isSubmitting = false;
   isDeleting = false;
 
@@ -35,8 +36,8 @@ export class ArticleComponent implements OnInit {
 
   ngOnInit() {
     // Retreive the prefetched article
-    this.route.data.subscribe((data: { article: Article }) => {
-      this.article = data.article;
+    this.route.data.subscribe((data) => {
+      this.article = data['article'];
 
       // Load the comments on this article
       this.populateComments();
@@ -81,7 +82,7 @@ export class ArticleComponent implements OnInit {
 
   addComment() {
     this.isSubmitting = true;
-    this.commentFormErrors = {};
+    this.commentFormErrors = {errors: {}};
 
     const commentBody = this.commentControl.value;
     this.commentsService.add(this.article.slug, commentBody).subscribe(
@@ -97,7 +98,7 @@ export class ArticleComponent implements OnInit {
     );
   }
 
-  onDeleteComment(comment) {
+  onDeleteComment(comment: Comment) {
     this.commentsService
       .destroy(comment.id, this.article.slug)
       .subscribe(success => {

@@ -15,7 +15,7 @@ export class HomeComponent implements OnInit {
     private route:ActivatedRoute
     ) {}
 
-  isAuthenticated: boolean;
+  isAuthenticated = false;
   listConfig: ArticleListConfig = {
     type: 'all',
     filters: {}
@@ -24,10 +24,10 @@ export class HomeComponent implements OnInit {
   tagsLoaded = false;
 
   ngOnInit() {
-    this.route.data.subscribe((data: { isAuthenticated: boolean }) =>{
-      this.isAuthenticated = data.isAuthenticated;
+    this.route.data.subscribe((data) =>{
+      this.isAuthenticated = data['isAuthenticated'];
         // set the article list accordingly
-        if (data.isAuthenticated) {
+        if (data['isAuthenticated']) {
           this.setListTo('feed');
         } else {
           this.setListTo('all');
@@ -41,7 +41,7 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  setListTo(type: string = '', filters: Object = {}) {
+  setListTo(type: string = '', filters: Record<string, any> = {}) {
     // If feed is requested but user is not authenticated, redirect to login
     if (type === 'feed' && !this.isAuthenticated) {
       this.router.navigateByUrl('/login');

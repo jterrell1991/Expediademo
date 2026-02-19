@@ -14,13 +14,13 @@ export class ProfileComponent implements OnInit {
     private userService: UserService
   ) { }
 
-  profile: Profile;
-  currentUser: User;
-  isUser: boolean;
+  profile!: Profile;
+  currentUser!: User;
+  isUser = false;
 
   ngOnInit() {
     this.route.data.pipe(
-      map(data => data.profile),
+      map(data => data['profile']),
       switchMap((profile: Profile) => {
         this.profile = profile;
 

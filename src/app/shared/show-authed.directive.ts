@@ -16,7 +16,7 @@ export class ShowAuthedDirective implements OnInit {
     private viewContainer: ViewContainerRef
   ) {}
 
-  condition: boolean;
+  condition = false;
 
   ngOnInit() {
     this.userService.isAuthenticated.subscribe(
